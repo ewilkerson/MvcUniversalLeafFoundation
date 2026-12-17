@@ -1,2 +1,2 @@
-##The Universal Leaf Foundation##
+## The Universal Leaf Foundation ##
 A 501(c)(3) organization, the Universal Leaf Foundation (“The Foundation”) is more than 50 years old and is dedicated to fulfilling its social responsibilities to the communities in which Universal and its subsidiaries have a physical presence or significant business interest in the United States. Through grants, matching gifts, and employee engagement, we help organizations expand access to essential services, education, and community-building programs.
