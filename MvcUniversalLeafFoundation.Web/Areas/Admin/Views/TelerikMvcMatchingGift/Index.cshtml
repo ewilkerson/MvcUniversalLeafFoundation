@@ -1,0 +1,350 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Matching Gifts";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcUniversalLeafFoundation.Web.Areas.Admin.Models.MatchingGiftViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.MatchingGiftID).Filterable(false);
+columns.Bound(p => p.MatchingGiftUserInfoStatusID);
+columns.Bound(p => p.MatchingGiftUserInfoCompanyID);
+columns.Bound(p => p.DonorEmployeeID);
+columns.Bound(p => p.DonorDateGift).Format("{0:MM/dd/yyyy}");
+columns.Bound(p => p.DonorAmountGift);
+columns.Bound(p => p.DonorAmountMatched);
+columns.Bound(p => p.DonorTypeGiftID);
+columns.Bound(p => p.DonorOrganizationID);
+columns.Bound(p => p.DonorRestrictionPurpose);
+columns.Bound(p => p.DonorStock);
+columns.Bound(p => p.DonorFamilyRelationshipYesNo).ClientTemplate("<input type='checkbox' #= DonorFamilyRelationshipYesNo ? checked='checked' :'' # disabled='disabled'  />");
+columns.Bound(p => p.DonorFamilyRelationship);
+columns.Bound(p => p.RecipientsOrganizationID);
+columns.Bound(p => p.RecipientsIRSCodeID);
+columns.Bound(p => p.RecipientsDateGift).Format("{0:MM/dd/yyyy}");
+columns.Bound(p => p.RecipientsAmountGift);
+columns.Bound(p => p.RecipientsAmountTaxDeductible);
+columns.Bound(p => p.RecipientsCopyDonorReceiptYesNo).ClientTemplate("<input type='checkbox' #= RecipientsCopyDonorReceiptYesNo ? checked='checked' :'' # disabled='disabled'  />");
+columns.Bound(p => p.RecipientsFamilyRelationshipYesNo).ClientTemplate("<input type='checkbox' #= RecipientsFamilyRelationshipYesNo ? checked='checked' :'' # disabled='disabled'  />");
+columns.Bound(p => p.MatchingGiftActiveYesNo).ClientTemplate("<input type='checkbox' #= MatchingGiftActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.MatchingGiftID, "eq");
+s.Field(o => o.MatchingGiftUserInfoStatusID, "gt");
+s.Field(o => o.MatchingGiftUserInfoCompanyID, "gt");
+s.Field(o => o.DonorEmployeeID, "gt");
+
+s.Field(o => o.DonorAmountGift, "gt");
+s.Field(o => o.DonorAmountMatched, "gt");
+s.Field(o => o.DonorTypeGiftID, "gt");
+s.Field(o => o.DonorOrganizationID, "gt");
+s.Field(o => o.DonorRestrictionPurpose, "contains");
+s.Field(o => o.DonorStock, "contains");
+
+s.Field(o => o.DonorFamilyRelationship, "contains");
+s.Field(o => o.RecipientsOrganizationID, "gt");
+s.Field(o => o.RecipientsIRSCodeID, "gt");
+
+s.Field(o => o.RecipientsAmountGift, "gt");
+s.Field(o => o.RecipientsAmountTaxDeductible, "gt");
+
+
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.MatchingGiftID);
+    model.Field(p => p.MatchingGiftID).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcMatchingGift").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcMatchingGift"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcMatchingGift").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcMatchingGift").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn btn-warning"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    matchinggiftidvalidation: function (input, params) {
+    if (input.is("[name='MatchingGiftID']") && input.val() != "0") {
+    input.attr("data-matchinggiftidvalidation-msg", "Matching Gift ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    matchinggiftuserinfostatusidvalidation: function (input, params) {
+    if (input.is("[name='MatchingGiftUserInfoStatusID']") && input.val() != "0") {
+    input.attr("data-matchinggiftuserinfostatusidvalidation-msg", "Matching Gift User Info Status ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    matchinggiftuserinfocompanyidvalidation: function (input, params) {
+    if (input.is("[name='MatchingGiftUserInfoCompanyID']") && input.val() != "0") {
+    input.attr("data-matchinggiftuserinfocompanyidvalidation-msg", "Matching Gift User Info Company ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    donoremployeeidvalidation: function (input, params) {
+    if (input.is("[name='DonorEmployeeID']") && input.val() != "0") {
+    input.attr("data-donoremployeeidvalidation-msg", "Donor Employee ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    donordategiftvalidation: function (input, params) {
+    if (input.is("[name='DonorDateGift']") && input.val() != "") {
+    input.attr("data-donordategiftvalidation-msg", "Donor Date Gift cannot be date.");
+    return Date.parse(input.val());
+    }
+    return true;
+    },
+  
+    donoramountgiftvalidation: function (input, params) {
+    if (input.is("[name='DonorAmountGift']") && input.val() != "0.0") {
+    input.attr("data-donoramountgiftvalidation-msg", "Donor Amount Gift cannot be zero.");
+    return parseFloat(input.val());
+    }
+    return true;
+    },
+  
+    donoramountmatchedvalidation: function (input, params) {
+    if (input.is("[name='DonorAmountMatched']") && input.val() != "0.0") {
+    input.attr("data-donoramountmatchedvalidation-msg", "Donor Amount Matched cannot be zero.");
+    return parseFloat(input.val());
+    }
+    return true;
+    },
+  
+    donortypegiftidvalidation: function (input, params) {
+    if (input.is("[name='DonorTypeGiftID']") && input.val() != "0") {
+    input.attr("data-donortypegiftidvalidation-msg", "Donor Type Gift ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    donororganizationidvalidation: function (input, params) {
+    if (input.is("[name='DonorOrganizationID']") && input.val() != "0") {
+    input.attr("data-donororganizationidvalidation-msg", "Donor Organization ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    donorrestrictionpurposevalidation: function (input, params) {
+    if (input.is("[name='DonorRestrictionPurpose']") && input.val() != "") {
+    input.attr("data-donorrestrictionpurposevalidation-msg", "Donor Restriction Purpose cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    donorstockvalidation: function (input, params) {
+    if (input.is("[name='DonorStock']") && input.val() != "") {
+    input.attr("data-donorstockvalidation-msg", "Donor Stock cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    donorfamilyrelationshipvalidation: function (input, params) {
+    if (input.is("[name='DonorFamilyRelationship']") && input.val() != "") {
+    input.attr("data-donorfamilyrelationshipvalidation-msg", "Donor Family Relationship cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    recipientsorganizationidvalidation: function (input, params) {
+    if (input.is("[name='RecipientsOrganizationID']") && input.val() != "0") {
+    input.attr("data-recipientsorganizationidvalidation-msg", "Recipients Organization ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    recipientsirscodeidvalidation: function (input, params) {
+    if (input.is("[name='RecipientsIRSCodeID']") && input.val() != "0") {
+    input.attr("data-recipientsirscodeidvalidation-msg", "Recipients IRS Code ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    recipientsdategiftvalidation: function (input, params) {
+    if (input.is("[name='RecipientsDateGift']") && input.val() != "") {
+    input.attr("data-recipientsdategiftvalidation-msg", "Recipients Date Gift cannot be date.");
+    return Date.parse(input.val());
+    }
+    return true;
+    },
+  
+    recipientsamountgiftvalidation: function (input, params) {
+    if (input.is("[name='RecipientsAmountGift']") && input.val() != "0.0") {
+    input.attr("data-recipientsamountgiftvalidation-msg", "Recipients Amount Gift cannot be zero.");
+    return parseFloat(input.val());
+    }
+    return true;
+    },
+  
+    recipientsamounttaxdeductiblevalidation: function (input, params) {
+    if (input.is("[name='RecipientsAmountTaxDeductible']") && input.val() != "0.0") {
+    input.attr("data-recipientsamounttaxdeductiblevalidation-msg", "Recipients Amount Tax Deductible cannot be zero.");
+    return parseFloat(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    matchinggiftidvalidation: function (input) {
+    return input.attr("data-val-matchinggiftidvalidation");
+    },
+  
+    matchinggiftuserinfostatusidvalidation: function (input) {
+    return input.attr("data-val-matchinggiftuserinfostatusidvalidation");
+    },
+  
+    matchinggiftuserinfocompanyidvalidation: function (input) {
+    return input.attr("data-val-matchinggiftuserinfocompanyidvalidation");
+    },
+  
+    donoremployeeidvalidation: function (input) {
+    return input.attr("data-val-donoremployeeidvalidation");
+    },
+  
+    donordategiftvalidation: function (input) {
+    return input.attr("data-val-donordategiftvalidation");
+    },
+  
+    donoramountgiftvalidation: function (input) {
+    return input.attr("data-val-donoramountgiftvalidation");
+    },
+  
+    donoramountmatchedvalidation: function (input) {
+    return input.attr("data-val-donoramountmatchedvalidation");
+    },
+  
+    donortypegiftidvalidation: function (input) {
+    return input.attr("data-val-donortypegiftidvalidation");
+    },
+  
+    donororganizationidvalidation: function (input) {
+    return input.attr("data-val-donororganizationidvalidation");
+    },
+  
+    donorrestrictionpurposevalidation: function (input) {
+    return input.attr("data-val-donorrestrictionpurposevalidation");
+    },
+  
+    donorstockvalidation: function (input) {
+    return input.attr("data-val-donorstockvalidation");
+    },
+  
+    donorfamilyrelationshipvalidation: function (input) {
+    return input.attr("data-val-donorfamilyrelationshipvalidation");
+    },
+  
+    recipientsorganizationidvalidation: function (input) {
+    return input.attr("data-val-recipientsorganizationidvalidation");
+    },
+  
+    recipientsirscodeidvalidation: function (input) {
+    return input.attr("data-val-recipientsirscodeidvalidation");
+    },
+  
+    recipientsdategiftvalidation: function (input) {
+    return input.attr("data-val-recipientsdategiftvalidation");
+    },
+  
+    recipientsamountgiftvalidation: function (input) {
+    return input.attr("data-val-recipientsamountgiftvalidation");
+    },
+  
+    recipientsamounttaxdeductiblevalidation: function (input) {
+    return input.attr("data-val-recipientsamounttaxdeductiblevalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

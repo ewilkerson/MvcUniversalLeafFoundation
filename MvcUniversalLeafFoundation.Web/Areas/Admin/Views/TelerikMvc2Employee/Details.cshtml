@@ -1,0 +1,93 @@
+
+    @model MvcUniversalLeafFoundation.Web.Areas.Admin.Models.EmployeeViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 Employee Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.EmployeeID):
+    </div>
+    <div class="col-auto">
+    <b>@Model.EmployeeID</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.EmployeeFullName):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.EmployeeFullName)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.EmployeeHomeAddress):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.EmployeeHomeAddress)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.EmployeeCityStateZip):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.EmployeeCityStateZip)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.EmployeeEmailAddress):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.EmployeeEmailAddress)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.EmployeeActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.EmployeeActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2Employee", new { area = "Admin" })" class="btn btn-warning"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

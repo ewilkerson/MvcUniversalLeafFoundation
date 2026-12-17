@@ -1,0 +1,173 @@
+
+    @{
+    ViewBag.Title = "Admin Info Index";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    <br /><br />
+    </section>
+    <section class="row">
+    <table>
+    <tr>
+    <td></td>
+    <td>
+    <ul class="list-group">
+    
+    <li class="list-group-item">
+    <h5>Employees</h5>
+    <ul>
+    <li> @Html.ActionLink("Employees", "Index", "Employee", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Employees", "Index", "TelerikMvc2Employee", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Employees", "Index", "TelerikMvcEmployee", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>IRS Codes</h5>
+    <ul>
+    <li> @Html.ActionLink("IRS Codes", "Index", "IRSCode", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 IRS Codes", "Index", "TelerikMvc2IRSCode", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc IRS Codes", "Index", "TelerikMvcIRSCode", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Load User Infos</h5>
+    <ul>
+    <li> @Html.ActionLink("Load User Infos", "Index", "LoadUserInfo", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Matching Gifts</h5>
+    <ul>
+    <li> @Html.ActionLink("Matching Gifts", "Index", "MatchingGift", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Matching Gifts", "Index", "TelerikMvc2MatchingGift", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Matching Gifts", "Index", "TelerikMvcMatchingGift", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Matching Gift Approves</h5>
+    <ul>
+    <li> @Html.ActionLink("Matching Gift Approves", "Index", "MatchingGiftApprove", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Matching Gift Approves", "Index", "TelerikMvc2MatchingGiftApprove", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Matching Gift Approves", "Index", "TelerikMvcMatchingGiftApprove", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Matching Gift Logs</h5>
+    <ul>
+    <li> @Html.ActionLink("Matching Gift Logs", "Index", "MatchingGiftLog", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Matching Gift Logs", "Index", "TelerikMvc2MatchingGiftLog", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Matching Gift Logs", "Index", "TelerikMvcMatchingGiftLog", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Recipients Categorys</h5>
+    <ul>
+    <li> @Html.ActionLink("Recipients Categorys", "Index", "RecipientsCategory", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Recipients Categorys", "Index", "TelerikMvc2RecipientsCategory", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Recipients Categorys", "Index", "TelerikMvcRecipientsCategory", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Recipients Organizations</h5>
+    <ul>
+    <li> @Html.ActionLink("Recipients Organizations", "Index", "RecipientsOrganization", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Recipients Organizations", "Index", "TelerikMvc2RecipientsOrganization", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Recipients Organizations", "Index", "TelerikMvcRecipientsOrganization", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>Type Gifts</h5>
+    <ul>
+    <li> @Html.ActionLink("Type Gifts", "Index", "TypeGift", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 Type Gifts", "Index", "TelerikMvc2TypeGift", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc Type Gifts", "Index", "TelerikMvcTypeGift", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Infos</h5>
+    <ul>
+    <li> @Html.ActionLink("User Infos", "Index", "UserInfo", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Infos", "Index", "TelerikMvc2UserInfo", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Infos", "Index", "TelerikMvcUserInfo", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Info Access Levels</h5>
+    <ul>
+    <li> @Html.ActionLink("User Info Access Levels", "Index", "UserInfoAccessLevel", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Info Access Levels", "Index", "TelerikMvc2UserInfoAccessLevel", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Info Access Levels", "Index", "TelerikMvcUserInfoAccessLevel", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Info Companys</h5>
+    <ul>
+    <li> @Html.ActionLink("User Info Companys", "Index", "UserInfoCompany", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Info Companys", "Index", "TelerikMvc2UserInfoCompany", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Info Companys", "Index", "TelerikMvcUserInfoCompany", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Info Countriess</h5>
+    <ul>
+    <li> @Html.ActionLink("User Info Countriess", "Index", "UserInfoCountries", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Info Countriess", "Index", "TelerikMvc2UserInfoCountries", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Info Countriess", "Index", "TelerikMvcUserInfoCountries", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Info Statuss</h5>
+    <ul>
+    <li> @Html.ActionLink("User Info Statuss", "Index", "UserInfoStatus", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Info Statuss", "Index", "TelerikMvc2UserInfoStatus", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Info Statuss", "Index", "TelerikMvcUserInfoStatus", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Info User Info Access Level Xrefs</h5>
+    <ul>
+    <li> @Html.ActionLink("User Info User Info Access Level Xrefs", "Index", "UserInfoUserInfoAccessLevelXref", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Info User Info Access Level Xrefs", "Index", "TelerikMvc2UserInfoUserInfoAccessLevelXref", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Info User Info Access Level Xrefs", "Index", "TelerikMvcUserInfoUserInfoAccessLevelXref", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>User Info User Info Company Xrefs</h5>
+    <ul>
+    <li> @Html.ActionLink("User Info User Info Company Xrefs", "Index", "UserInfoUserInfoCompanyXref", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 User Info User Info Company Xrefs", "Index", "TelerikMvc2UserInfoUserInfoCompanyXref", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc User Info User Info Company Xrefs", "Index", "TelerikMvcUserInfoUserInfoCompanyXref", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    <li class="list-group-item">
+    <h5>View Matching Gifts</h5>
+    <ul>
+    <li> @Html.ActionLink("View Matching Gifts", "Index", "ViewMatchingGift", new { area = "Admin" }, null)</li>
+    <li> @Html.ActionLink("TelerikMvc2 View Matching Gifts", "Index", "TelerikMvc2ViewMatchingGift", new { area = "Admin" }, null)</li>
+    </ul>
+    </li>
+  
+    </ul>
+    </td>
+    </tr>
+    </table>
+    </section>
+    </main>
+  

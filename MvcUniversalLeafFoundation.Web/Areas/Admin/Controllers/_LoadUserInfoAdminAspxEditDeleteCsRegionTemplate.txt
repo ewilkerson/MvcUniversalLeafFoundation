@@ -1,0 +1,235 @@
+
+    //***************
+    //AdminUserInfoAccessLevelRepository
+    //***************
+
+    //Sql ORDER BY -  [dbo].[usp_AdminGetUserInfoAccessLevels]
+    ORDER BY [UserInfoAccessLevelNum] ASC
+
+    //***************
+    //AdminUserInfoAccessLevelXmlRepository
+    //***************
+    userInfoAccessLevelLists.Sort((u1, u2) => u2.UserInfoAccessLevelID.CompareTo(u1.UserInfoAccessLevelID));
+
+    //***************
+    //AdminLoadUserInfoRepository
+    //***************
+    loadUserInfo.UserInfoAccessLevelName = reader["UserInfoAccessLevelName"].ToString();
+
+    //***************
+    //LoadUserInfos
+    //***************
+
+    //***************
+    //Details
+    //***************
+    <section class="row">
+    <div class="col-auto">
+    <asp:Label ID="LabelDisplayNameForUserInfoAccessLevelName" CssClass="form-label" Text="User Info Access Level Name:" runat="server"></asp:Label>
+    </div>
+    <div class="col-auto">
+    <asp:Label ID="LabelDisplayForUserInfoAccessLevelName" CssClass="form-label" Font-Bold="True" runat="server"></asp:Label>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+
+    //Page_Load
+    LabelDisplayForUserInfoAccessLevelName.Text = loadUserInfo.UserInfoAccessLevelName.ToString();
+
+    //***************
+    //GridView2
+    //***************
+    <asp:BoundField DataField="UserInfoAccessLevelName" HeaderText="User Info Access Level Name" InsertVisible="False"
+    ReadOnly="True" SortExpression="UserInfoAccessLevelName" />
+
+
+    //***************
+    //Aspx
+    //***************
+
+    <section class="row">
+    <div class="col-auto">
+    <asp:Label ID="LabelUserInfoAccessLevelID" AssociatedControlID="DropDownListUserInfoAccessLevelID" CssClass="form-label" Text="User Info Access Level ID:" runat="server"></asp:Label>
+    </div>
+    <div class="col-auto">
+    <asp:DropDownList ID="DropDownListUserInfoAccessLevelID" CssClass="form-select"
+    runat="server" DropDownAutoWidth="Enabled">
+    </asp:DropDownList>
+
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+
+    //BindUserInfo
+
+    private void BindUserInfo()
+    {
+    try
+    {
+    IUserInfoAccessLevelBL blUserInfoAccessLevel = new AdminUserInfoAccessLevelBL(new AdminUserInfoAccessLevelXmlRepository());
+    IEnumerable<UserInfoAccessLevel> userInfoAccessLevelLists = blUserInfoAccessLevel.GetUserInfoAccessLevels();
+    DropDownListUserInfoAccessLevelID.DataSource = userInfoAccessLevelLists;
+    DropDownListUserInfoAccessLevelID.DataValueField = "UserInfoAccessLevelID";
+    DropDownListUserInfoAccessLevelID.DataTextField = "UserInfoAccessLevelName";
+    DropDownListUserInfoAccessLevelID.DataBind();
+
+    }
+    catch (Exception exception)
+    {
+    Log4ExceptionConnDb.Ex(exception);
+    DisplayAlert("Unable to save changes. Try again, and if the problem persists see your system administrator.");
+
+    }
+    }
+
+    //Create
+
+    //Page_Load
+
+    if (!IsPostBack){
+    BindUserInfo();
+    }
+
+    //Submit_Create
+    int userInfoAccessLevelID;
+    bool successUserInfoAccessLevelID = int.TryParse(DropDownListUserInfoAccessLevelID.SelectedValue, out userInfoAccessLevelID);
+    if (!successUserInfoAccessLevelID)
+    {
+    userInfoAccessLevelID = 0;
+    }
+
+
+    //Edit
+
+    //Page_Load
+
+    if (!IsPostBack){
+    DropDownListUserInfoAccessLevelID.SelectedValue = loadUserInfo.UserInfoAccessLevelID.ToString();
+    BindUserInfo();
+    }
+
+    //Submit_Edit
+
+    int userInfoAccessLevelID;
+    bool successUserInfoAccessLevelID = int.TryParse(DropDownListUserInfoAccessLevelID.SelectedValue, out userInfoAccessLevelID);
+    if (!successUserInfoAccessLevelID)
+    {
+    userInfoAccessLevelID = 0;
+    }
+
+    //***************
+    //Mvc
+    //***************
+    //Areas/Admin
+
+    //Models
+    private string _userInfoAccessLevelName;
+    /// <summary>
+    ///UserInfoAccessLevelName
+    /// </summary>
+
+    [DisplayName("User Info Access Level Name")]
+    [DataType(DataType.Text)]
+    [StringLength(50, MinimumLength = 1, ErrorMessage = "User Info Access Level Name cannot be null or empty or only have white space or 50 characters maximum.")]
+    public string UserInfoAccessLevelName
+    {
+    get { return _userInfoAccessLevelName; }
+    set { _userInfoAccessLevelName = value; }
+    }
+
+    //Controllers
+    //BindUserInfo
+
+    private void BindUserInfo()
+    {
+    try
+    {
+    IUserInfoAccessLevelBL blUserInfoAccessLevel = new AdminUserInfoAccessLevelBL(new AdminUserInfoAccessLevelXmlRepository());
+    IEnumerable<UserInfoAccessLevel> userInfoAccessLevelLists = blUserInfoAccessLevel.GetUserInfoAccessLevels();
+    ViewData["userInfoAccessLevelLists"] = userInfoAccessLevelLists;
+    }
+    catch (Exception exception)
+    {
+    Log4ExceptionConnDb.Ex(exception);
+    DisplayAlert("Unable to save changes. Try again, and if the problem persists see your system administrator.");
+
+    }
+    }
+
+    //Index() and Details
+    //foreach (var loadUserInfo in loadUserInfos)
+    //{
+    UserInfoAccessLevelName = loadUserInfo.UserInfoAccessLevelName
+
+    //[HttpPost]
+    //public ActionResult Create()
+    int userInfoAccessLevelID;
+    bool successUserInfoAccessLevelID = int.TryParse(loadUserInfoViewModel.UserInfoAccessLevelIDString, out userInfoAccessLevelID);
+    if (!successUserInfoAccessLevelID)
+    {
+    userInfoAccessLevelID = 0;
+    }
+    loadUserInfoViewModel.UserInfoAccessLevelID = userInfoAccessLevelID;
+
+    //[HttpGet]
+    //public ActionResult Edit(int? id)
+    UserInfoAccessLevelIDString = userInfoAccessLevel.UserInfoAccessLevelID.ToString()
+
+    //[HttpPost]
+    //public ActionResult Edit(int? id, string buttonForm, {Model}ViewModel {Model}ViewModel)
+
+    int userInfoAccessLevelID;
+    bool successUserInfoAccessLevelID = int.TryParse(loadUserInfoViewModel.UserInfoAccessLevelIDString, out userInfoAccessLevelID);
+    if (!successUserInfoAccessLevelID)
+    {
+    userInfoAccessLevelID = 0;
+    }
+    loadUserInfoViewModel.UserInfoAccessLevelID = userInfoAccessLevelID;
+
+    //Views
+    //Index
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelName)
+    </th>
+    ...
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoAccessLevelName)
+    </td>
+
+
+    //Details
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelName):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoAccessLevelName)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+
+
+    //Create and Edit
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.HiddenFor(model => model.UserInfoAccessLevelID)
+    @Html.LabelFor(model => model.UserInfoAccessLevelID, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.DropDownListFor(model => model.UserInfoAccessLevelIDString, new SelectList((IEnumerable)ViewData["UserInfoAccessLevelLists"], "UserInfoAccessLevelID", "UserInfoAccessLevelName"), null, new { @class = "form-select" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+
+
+
+  

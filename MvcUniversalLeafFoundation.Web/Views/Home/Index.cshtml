@@ -1,0 +1,334 @@
+
+@model IEnumerable<MvcUniversalLeafFoundation.Web.Models.ViewMatchingGiftViewModel>
+@{
+    ViewBag.Title = "View Matching Gifts";
+}
+<main aria-labelledby="title">
+    <section class="row">
+        <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <div>
+        <a href="@Url.Action("Create", "ViewMatchingGift", new { area = "" })" class="btn btn-warning"><i class="bi bi-plus-square"></i>&nbsp;Add New</a>
+    </div>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="viewMatchingGift-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.MatchingGiftID)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.MatchingGiftUserInfoStatusID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UserInfoStatusName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.MatchingGiftUserInfoCompanyID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.UserInfoCompanyName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorEmployeeID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.EmployeeFullName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorDateGift)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorAmountGift)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorAmountMatched)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorTypeGiftID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.TypeGiftName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorOrganizationID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorOrganizationName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorRestrictionPurpose)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorStock)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorFamilyRelationshipYesNo)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.DonorFamilyRelationship)
+                            </th>
+
+
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsIRSCodeID)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.IRSCodeName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsOrganizationID)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsOrganizationName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsDateGift)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsAmountGift)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsAmountTaxDeductible)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsCopyDonorReceiptYesNo)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.RecipientsFamilyRelationshipYesNo)
+                            </th>
+
+
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @item.MatchingGiftID
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.MatchingGiftUserInfoStatusID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UserInfoStatusName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.MatchingGiftUserInfoCompanyID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UserInfoCompanyName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorEmployeeID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.EmployeeFullName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorDateGift)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorAmountGift)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorAmountMatched)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorTypeGiftID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.TypeGiftName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorOrganizationID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorOrganizationName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorRestrictionPurpose)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorStock)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorFamilyRelationshipYesNo)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DonorFamilyRelationship)
+                                </td>
+
+
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsIRSCodeID)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.IRSCodeName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsOrganizationID)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsOrganizationName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsDateGift)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsAmountGift)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsAmountTaxDeductible)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsCopyDonorReceiptYesNo)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.RecipientsFamilyRelationshipYesNo)
+                                </td>
+
+                                <td>
+
+                                    <span style="white-space: nowrap;">
+                                        <a href="@Url.Action("Details", "ViewMatchingGift", new { area = "", id = item.MatchingGiftID })" class="btn btn-warning"><i class="bi bi-card-list"></i>&nbsp;Details</a>&nbsp;
+                                        <a href="@Url.Action("Edit", "ViewMatchingGift", new { area = "", id = item.MatchingGiftID })" class="btn btn-warning"><i class="bi bi-pencil-square"></i>&nbsp;Edit</a>
+                                    </span>
+
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            $('#viewMatchingGift-data-table').DataTable({
+                pagingType: 'full_numbers',
+                scrollX: true,
+                ordering: false
+            });
+
+        });
+    </script>
+
+    @{
+        MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+        if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+        {
+            string tempD = (string)TempData["Msg"];
+            msgHtml = new MvcHtmlString(tempD);
+        }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+        <text>
+            <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+            </script>
+        </text>
+    }
+
+}
+

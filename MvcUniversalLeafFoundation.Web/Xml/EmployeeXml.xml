@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EmployeeXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  >
+  <EmployeeLists>
+    <Employee>
+      <EmployeeID>2</EmployeeID>
+      <EmployeeFullName>Earl L. Wilkerson Jr.</EmployeeFullName>
+      <EmployeeHomeAddress>1133 Jockey Ct.</EmployeeHomeAddress>
+      <EmployeeCityStateZip>Henrico, VA 23231</EmployeeCityStateZip>
+      <EmployeeEmailAddress>earl.wilkerson.jr@gmail.com</EmployeeEmailAddress>
+      <EmployeeActiveYesNo>1</EmployeeActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-05-06T00:29:11.270</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-05-06T00:29:11.270</UpdateDate>
+    </Employee>
+  </EmployeeLists>
+</EmployeeXml>

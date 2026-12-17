@@ -1,0 +1,517 @@
+
+@using System.Collections
+@using MvcUniversalLeafFoundation.Models
+@model MvcUniversalLeafFoundation.Web.Areas.Admin.Models.ViewMatchingGiftViewModel
+@{
+    ViewBag.Title = "TelerikMvc2 View Matching Gift Details";
+}
+
+<main aria-labelledby="title">
+    <section class="row">
+        <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.MatchingGiftID):
+        </div>
+        <div class="col-auto">
+            <b>@Model.MatchingGiftID</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Matching Gift User Info Status ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.MatchingGiftUserInfoStatusID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Matching Gift User Info Status Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.UserInfoStatusName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Matching Gift User Info Company ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.MatchingGiftUserInfoCompanyID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Matching Gift User Info Company Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.UserInfoCompanyName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h6>
+            @Html.Label("Part A - Donor Section", htmlAttributes: new { @class = "form-label" }):
+        </h6>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Employee ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorEmployeeID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Employee Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.EmployeeFullName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Exact Date of Gift:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorDateGift)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Amount of Gift (Min $25):", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorAmountGift)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Amount to be Matched (Min $25):", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorAmountMatched)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Type Gift ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorTypeGiftID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Type Gift Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.TypeGiftName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Organization ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorOrganizationID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Organization Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorOrganizationName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Restriction or Purpose (if any):", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorRestrictionPurpose)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("If stock, number of shares, name of stock, trade symbol:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorStock)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            Do you or any member of your immediate family have<br />a relationship with the charity receiving your contribution? Check one:
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorFamilyRelationshipYesNo)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("If YES, please name and give nature of relationship or association to organization:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.DonorFamilyRelationship)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h6>
+            @Html.Label("Part B - Recipient Section", htmlAttributes: new { @class = "form-label" }):
+        </h6>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("IRS Code ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsIRSCodeID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("IRS Code Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.IRSCodeName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Organization ID:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsOrganizationID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Organization Name:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsOrganizationName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Date Gift Received:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsDateGift)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Amount of Gift:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsAmountGift)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Tax-Deductible Gift Amount:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsAmountTaxDeductible)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.Label("Copy of donor’s receipt or payment attached?:", htmlAttributes: new { @class = "form-label" })
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsCopyDonorReceiptYesNo)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            If donor answered YES to relationship or association with your organization,<br />can the person with the relationship or association exercise control over<br />your organization’s expenditures. Check one:
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.RecipientsFamilyRelationshipYesNo)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.MatchingGiftActiveYesNo):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.MatchingGiftActiveYesNo)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+
+
+
+
+
+    <div>
+        <a href="@Url.Action("Index", "TelerikMvc2ViewMatchingGift", new { area = "Admin" })" class="btn btn-warning"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h5>
+            @Html.Label("Approves", "Approves", htmlAttributes: new { @class = "form-label" })
+        </h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="MatchingGiftApprove-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayName("MatchingGift Approve ID")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Signatures")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Full Name")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Job Title")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Date")
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewData["viewMatchingGiftApprovesLists"] != null)
+                        {
+                            foreach (MatchingGiftApprove item in (IEnumerable)ViewData["viewMatchingGiftApprovesLists"])
+                            {
+                                <tr>
+                                    <td>
+                                        @item.MatchingGiftApproveID
+                                    </td>
+                                    <td>
+                                        <img src="~/Content/Signatures/@(item.UserInfoID.ToString()).jpg" alt="Signatures" />
+                                    </td>
+                                    <td>
+                                        @item.CreateFullName
+                                    </td>
+                                    <td>
+                                        @item.UserInfoJobTitle
+                                    </td>
+                                    <td>
+                                        @item.CreateDate.ToString("M/d/yyyy HH:mm:ss")
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h5>
+            @Html.Label("Logs", "Logs", htmlAttributes: new { @class = "form-label" })
+        </h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="MatchingGiftLog-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayName("MatchingGift Log ID")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Log Message")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Full Name")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Date")
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewData["viewMatchingGiftLogsLists"] != null)
+                        {
+                            foreach (MatchingGiftLog item in (IEnumerable)ViewData["viewMatchingGiftLogsLists"])
+                            {
+                                <tr>
+                                    <td>
+                                        @item.MatchingGiftLogID
+                                    </td>
+
+                                    <td>
+                                        @item.LogMessage
+                                    </td>
+                                    <td>
+                                        @item.CreateFullName
+                                    </td>
+                                    <td>
+                                        @item.CreateDate.ToString("M/d/yyyy HH:mm:ss")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            $('#MatchingGiftApprove-data-table').DataTable({
+                pagingType: 'full_numbers',
+                scrollX: false,
+                ordering: false
+            });
+
+            $('#MatchingGiftLog-data-table').DataTable({
+                pagingType: 'full_numbers',
+                scrollX: false,
+                ordering: false
+            });
+
+        });
+    </script>
+}
+

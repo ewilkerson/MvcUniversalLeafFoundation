@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?><RecipientsOrganizationXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  ><RecipientsOrganizationLists>
+  <RecipientsOrganization>
+    <RecipientsOrganizationId>1</RecipientsOrganizationId>
+    <RecipientsCategoryId>4</RecipientsCategoryId>
+    <RecipientsEIN>54-0505986</RecipientsEIN>
+    <RecipientsOrganizationName>YMCA of Greater Richmond</RecipientsOrganizationName>
+    <RecipientsAddress1>2 West Franklin Street</RecipientsAddress1>
+    <RecipientsAddress2> </RecipientsAddress2>
+    <RecipientsCityStateZip>Richmond, VA 23220</RecipientsCityStateZip>
+    <RecipientsTelephone>804.644.9622</RecipientsTelephone>
+    <RecipientsEmailAddress> info@ymcarichmond.org</RecipientsEmailAddress>
+    <RecipientsWebsiteAddress>https://www.ymcarichmond.org/</RecipientsWebsiteAddress>
+    <RecipientsOrganizationActiveYesNo>1</RecipientsOrganizationActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-05-06T00:29:11.270</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-05-06T00:29:11.270</UpdateDate>
+  </RecipientsOrganization>
+</RecipientsOrganizationLists></RecipientsOrganizationXml>

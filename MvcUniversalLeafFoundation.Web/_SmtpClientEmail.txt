@@ -1,0 +1,32 @@
+﻿------------------------
+Windows 11 Pro UserName
+------------------------
+Device name: EarlWilkersonJr
+UserName: EARLWILKERSONJR\earlw
+
+-----------
+UserInfo
+-----------
+UserInfoUserIdentityName: earlw
+UserInfoUserName: EARLWILKERSONJR\earlw
+
+
+-----------
+Web.config
+-----------
+
+------
+Gmail
+------
+    <add key="SmtpClientPort" value="587" />
+    <add key="SmtpClientHost" value="smtp.gmail.com" />
+    <add key="SmtpClientUserName" value="earl.wilkerson.jr@gmail.com" />
+    <add key="SmtpClientPassword" value="bema ivay ezpx nahe" />
+
+------
+Outlook
+------
+    <add key="SmtpClientPort" value="587" />
+    <add key="SmtpClientHost" value="smtp-mail.outlook.com" />
+    <add key="SmtpClientUserName" value="earl.wilkerson.jr@outlook.com" />
+    <add key="SmtpClientPassword" value="xzdeefymsifomrjj" />

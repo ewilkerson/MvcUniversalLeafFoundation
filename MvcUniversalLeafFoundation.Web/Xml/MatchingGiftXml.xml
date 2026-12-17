@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MatchingGiftXml xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <MatchingGiftLists>
+    <MatchingGift>
+      <CreateDate>2025-05-08T17:09:09.643</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-05-12T22:16:16.2767278-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <MatchingGiftID>1</MatchingGiftID>
+      <MatchingGiftUserInfoStatusID>10</MatchingGiftUserInfoStatusID>
+      <MatchingGiftUserInfoCompanyID>34</MatchingGiftUserInfoCompanyID>
+      <DonorEmployeeID>2</DonorEmployeeID>
+      <DonorDateGift>2025-05-08T00:00:00</DonorDateGift>
+      <DonorAmountGift>25.00</DonorAmountGift>
+      <DonorAmountMatched>25.00</DonorAmountMatched>
+      <DonorTypeGiftID>1</DonorTypeGiftID>
+      <DonorOrganizationID>29</DonorOrganizationID>
+      <DonorRestrictionPurpose>N/A</DonorRestrictionPurpose>
+      <DonorStock>N/A</DonorStock>
+      <DonorFamilyRelationshipYesNo>false</DonorFamilyRelationshipYesNo>
+      <DonorFamilyRelationship> N/A</DonorFamilyRelationship>
+      <RecipientsOrganizationID>1</RecipientsOrganizationID>
+      <RecipientsIRSCodeID>1</RecipientsIRSCodeID>
+      <RecipientsDateGift>2025-05-08T00:00:00</RecipientsDateGift>
+      <RecipientsAmountGift>25.00</RecipientsAmountGift>
+      <RecipientsAmountTaxDeductible>25.00</RecipientsAmountTaxDeductible>
+      <RecipientsCopyDonorReceiptYesNo>true</RecipientsCopyDonorReceiptYesNo>
+      <RecipientsFamilyRelationshipYesNo>false</RecipientsFamilyRelationshipYesNo>
+      <MatchingGiftActiveYesNo>true</MatchingGiftActiveYesNo>
+    </MatchingGift>
+  </MatchingGiftLists>
+</MatchingGiftXml>

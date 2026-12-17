@@ -1,0 +1,148 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Recipients Categorys";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcUniversalLeafFoundation.Web.Areas.Admin.Models.RecipientsCategoryViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.RecipientsCategoryId).Filterable(false);
+columns.Bound(p => p.RecipientsCategoryNumber);
+columns.Bound(p => p.RecipientsCategoryName);
+columns.Bound(p => p.RecipientsCategoryActiveYesNo).ClientTemplate("<input type='checkbox' #= RecipientsCategoryActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.RecipientsCategoryId, "eq");
+s.Field(o => o.RecipientsCategoryNumber, "contains");
+s.Field(o => o.RecipientsCategoryName, "contains");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.RecipientsCategoryId);
+    model.Field(p => p.RecipientsCategoryId).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcRecipientsCategory").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcRecipientsCategory"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcRecipientsCategory").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcRecipientsCategory").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn btn-warning"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    recipientscategoryidvalidation: function (input, params) {
+    if (input.is("[name='RecipientsCategoryId']") && input.val() != "0") {
+    input.attr("data-recipientscategoryidvalidation-msg", "Recipients Category Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    recipientscategorynumbervalidation: function (input, params) {
+    if (input.is("[name='RecipientsCategoryNumber']") && input.val() != "") {
+    input.attr("data-recipientscategorynumbervalidation-msg", "Recipients Category Number cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    recipientscategorynamevalidation: function (input, params) {
+    if (input.is("[name='RecipientsCategoryName']") && input.val() != "") {
+    input.attr("data-recipientscategorynamevalidation-msg", "Recipients Category Name cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    recipientscategoryidvalidation: function (input) {
+    return input.attr("data-val-recipientscategoryidvalidation");
+    },
+  
+    recipientscategorynumbervalidation: function (input) {
+    return input.attr("data-val-recipientscategorynumbervalidation");
+    },
+  
+    recipientscategorynamevalidation: function (input) {
+    return input.attr("data-val-recipientscategorynamevalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

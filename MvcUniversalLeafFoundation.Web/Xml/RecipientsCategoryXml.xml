@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?><RecipientsCategoryXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  ><RecipientsCategoryLists>
+  <RecipientsCategory>
+    <RecipientsCategoryId>1</RecipientsCategoryId>
+    <RecipientsCategoryNumber>Category 1</RecipientsCategoryNumber>
+    <RecipientsCategoryName>Education and Well-being of Children, At-risk Individuals, Families and Groups</RecipientsCategoryName>
+    <RecipientsCategoryActiveYesNo>1</RecipientsCategoryActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-05-05T21:56:50.293</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-05-05T21:56:50.293</UpdateDate>
+  </RecipientsCategory>
+  <RecipientsCategory>
+    <RecipientsCategoryId>2</RecipientsCategoryId>
+    <RecipientsCategoryNumber>Category 2</RecipientsCategoryNumber>
+    <RecipientsCategoryName>Higher Education</RecipientsCategoryName>
+    <RecipientsCategoryActiveYesNo>1</RecipientsCategoryActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-05-05T21:56:50.293</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-05-05T21:56:50.293</UpdateDate>
+  </RecipientsCategory>
+  <RecipientsCategory>
+    <RecipientsCategoryId>3</RecipientsCategoryId>
+    <RecipientsCategoryNumber>Category 3</RecipientsCategoryNumber>
+    <RecipientsCategoryName>Civic/Community/The Arts</RecipientsCategoryName>
+    <RecipientsCategoryActiveYesNo>1</RecipientsCategoryActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-05-05T21:56:50.293</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-05-05T21:56:50.293</UpdateDate>
+  </RecipientsCategory>
+  <RecipientsCategory>
+    <RecipientsCategoryId>4</RecipientsCategoryId>
+    <RecipientsCategoryNumber>Category 4</RecipientsCategoryNumber>
+    <RecipientsCategoryName>Environmental/Green</RecipientsCategoryName>
+    <RecipientsCategoryActiveYesNo>1</RecipientsCategoryActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-05-05T21:56:50.293</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-05-05T21:56:50.293</UpdateDate>
+  </RecipientsCategory>
+</RecipientsCategoryLists></RecipientsCategoryXml>

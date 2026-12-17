@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><TypeGiftXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  ><TypeGiftLists>
+  <TypeGift>
+    <TypeGiftID>1</TypeGiftID>
+    <TypeGiftName>CHECK</TypeGiftName>
+    <TypeGiftActiveYesNo>1</TypeGiftActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-01-25T16:14:31.383</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-01-25T16:14:31.383</UpdateDate>
+  </TypeGift>
+  <TypeGift>
+    <TypeGiftID>2</TypeGiftID>
+    <TypeGiftName>CREDIT CARD</TypeGiftName>
+    <TypeGiftActiveYesNo>1</TypeGiftActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-01-25T16:14:31.383</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-01-25T16:14:31.383</UpdateDate>
+  </TypeGift>
+  <TypeGift>
+    <TypeGiftID>3</TypeGiftID>
+    <TypeGiftName>STOCK</TypeGiftName>
+    <TypeGiftActiveYesNo>1</TypeGiftActiveYesNo>
+    <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+    <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+    <CreateDate>2025-01-25T16:14:31.383</CreateDate>
+    <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+    <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+    <UpdateDate>2025-01-25T16:14:31.383</UpdateDate>
+  </TypeGift>
+</TypeGiftLists></TypeGiftXml>

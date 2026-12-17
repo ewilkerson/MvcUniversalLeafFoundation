@@ -1,0 +1,339 @@
+
+    @model IEnumerable<MvcUniversalLeafFoundation.Web.Areas.Admin.Models.MatchingGiftViewModel>
+    @{
+    ViewBag.Title = "TelerikMvc2 Matching Gifts";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Create", "TelerikMvc2MatchingGift", new { area = "Admin" })" class="btn btn-warning"><i class="bi bi-plus-square"></i>&nbsp;Add New</a>
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    <div class="table-responsive">
+    <table id="matchingGift-data-table" class="display" style="width: 100%">
+    <thead>
+    <tr>
+    
+    <th>
+    @Html.DisplayNameFor(model => model.MatchingGiftID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.MatchingGiftUserInfoStatusID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.MatchingGiftUserInfoCompanyID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorEmployeeID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorDateGift)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorAmountGift)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorAmountMatched)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorTypeGiftID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorOrganizationID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorRestrictionPurpose)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorStock)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorFamilyRelationshipYesNo)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.DonorFamilyRelationship)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsOrganizationID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsIRSCodeID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsDateGift)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsAmountGift)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsAmountTaxDeductible)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsCopyDonorReceiptYesNo)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.RecipientsFamilyRelationshipYesNo)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.MatchingGiftActiveYesNo)
+    </th>
+  
+
+    <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+    <tr>
+    
+    <td>
+    @item.MatchingGiftID
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.MatchingGiftUserInfoStatusID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.MatchingGiftUserInfoCompanyID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorEmployeeID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorDateGift)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorAmountGift)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorAmountMatched)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorTypeGiftID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorOrganizationID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorRestrictionPurpose)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorStock)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorFamilyRelationshipYesNo)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.DonorFamilyRelationship)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsOrganizationID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsIRSCodeID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsDateGift)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsAmountGift)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsAmountTaxDeductible)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsCopyDonorReceiptYesNo)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.RecipientsFamilyRelationshipYesNo)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.MatchingGiftActiveYesNo)
+    </td>
+  
+
+    <td>
+    
+    <span style="white-space: nowrap;">
+    <a href="@Url.Action("Details", "TelerikMvc2MatchingGift", new { area = "Admin", id = item.MatchingGiftID })" class="btn btn-warning"><i class="bi bi-card-list"></i>&nbsp;Details</a>&nbsp;
+    <a href="@Url.Action("Edit", "TelerikMvc2MatchingGift", new { area = "Admin", id = item.MatchingGiftID })" class="btn btn-warning"><i class="bi bi-pencil-square"></i>&nbsp;Edit</a>&nbsp;
+    <a href="#" id="ButtonDelete@(item.MatchingGiftID)" itemid="@(item.MatchingGiftID)" class="delete btn btn-warning"><i class="bi bi-trash3"></i>&nbsp;Delete</a>
+    </span>
+  
+
+    </td>
+    </tr>
+    }
+    </tbody>
+    </table>
+    </div>
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn btn-warning"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script>
+    $(document).ready(function () {
+
+    $('#matchingGift-data-table').DataTable({
+    pagingType: 'full_numbers',
+    scrollX: true,
+    ordering: false
+    });
+
+    $("a[id^='ButtonDelete']").on("click",function () {
+
+    if (confirm("Do you want to delete?")) {
+
+    var id = $(this).attr("itemid");
+
+    if (Number(id)) {
+
+    $.ajax({
+    type: "POST",
+    url: '@Url.Action("Delete", "TelerikMvc2MatchingGift", new { area = "Admin" })',
+    data: JSON.stringify({ "id": id }),
+    contentType: "application/json; charset=utf-8",
+    dataType: "json"
+    }).done(function (data) {
+    if (data.success) {
+    location.reload();
+    } else {
+    alert(data.message);
+    }
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+    var msgErr = "Request failed: " + textStatus + " and " + errorThrown + "." +
+    "\r\n\r\n" + jqXHR.responseText
+    alert(msgErr);
+    console.log(msgErr);
+    });
+
+    } else {
+    alert("id cannot be zero.");
+    }
+
+    } else {
+    event.preventDefault();
+    }
+
+
+    });
+    });
+    </script>
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD = (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+
+    }
+
+  
